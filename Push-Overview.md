@@ -115,7 +115,7 @@ Add the following broadcast receiver to your manifest. `MPReceiver` is used to l
     </intent-filter>
 </receiver>
 ```
-
+[Source Code of MPReceiver](https://github.com/mParticle/mparticle-android-sdk/blob/master/sdk/src/main/java/com/mparticle/MPReceiver.java)
 ### `MPService`
 
 Finally, add the the following service to your manifest. `MPService` is used to actually parse GCM messages as they are received.
@@ -123,7 +123,7 @@ Finally, add the the following service to your manifest. `MPService` is used to 
 ```xml
 <service android:name="com.mparticle.MPService" />
 ```
-
+[Source Code of MPService](https://github.com/mParticle/mparticle-android-sdk/blob/master/sdk/src/main/java/com/mparticle/MPService.java)
 [Find more docs on mParticle push configuration here](http://docs.mparticle.com/#androids)
 
 ### Special Appboy Considerations
@@ -139,5 +139,7 @@ As stated above, GCM messages are composed of a free-form blob, and do not imply
   </intent-filter>
 </receiver>
 ```
+
+You should confirm that your receiver is properly registered by sending a GCM message, and setting a breakpoint or logging a message within the `onReceive` method for your receiver.
 
 [See more on how to configure the look and behavior of Appboy push here](https://documentation.appboy.com/Android/#push-notifications)
