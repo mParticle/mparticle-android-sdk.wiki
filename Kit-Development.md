@@ -1,6 +1,6 @@
 ## How to create a Kit
 
-This guide is meant for integration partners who would like add their own SDK or functionality to the mParticle platform. mParticle integrates with over 80 partners in the mobile app ecosystem, and each integration is unique. Whereas most integration are via our Firehose API, or developed internally for the server-side, the mParticle mobile SDKs are designed to be extensible in the form of "kits" for client-side integrations.
+This guide is meant for integration partners who would like add their own SDK or functionality to the mParticle platform. mParticle integrates with over 80 partners in the mobile app ecosystem, and each integration is unique. Whereas most integrations are via our Firehose API, or developed internally for the server-side, the mParticle mobile SDKs are designed to be extensible in the form of "kits" for client-side integrations.
 
 ### Kit Overview
 
@@ -19,7 +19,7 @@ mParticle provides a sample repository that you can fork and make your own, and 
 Once you've forked/downloaded the example repository, you'll want to edit the following files to be specific to your implementation:
 
 - `./build.gradle` to add any necessary dependencies, such as your company's SDK.
-- `src/main/java/com/mparticle/kits/ExampleKit.java` - this is where your primary implementation belongs.
+- `.src/main/java/com/mparticle/kits/ExampleKit.java` - this is where your primary implementation belongs.
     - Choose the additional interfaces that you need and have this class implement them. See below.
 - `./README.md`
 - `./src/main/AndroidManifest.xml`
@@ -27,7 +27,7 @@ Once you've forked/downloaded the example repository, you'll want to edit the fo
 
 ## Kit Interfaces
 
-The core of your implementation will live in `ExampleKit.java` (renamed for your company). This file must be a subclass of the `KitIntegration` class, made available by the mParticle kit framework. This class provides additional interfaces that you must implement depending on the type of data that your kit can process:
+The core of your implementation will live in `ExampleKit.java` (renamed for your company). This file must be a subclass of the `KitIntegration` class which is made available by the mParticle kit framework. This class provides additional interfaces that you must implement depending on the type of data that your kit can process:
 
 ##### `KitIntegration.ActivityListener`
 Kits should implement this interface when they require Activity callbacks for any reason.
