@@ -44,7 +44,7 @@ Kits should implement this listener to ensure they receive events as they are se
 ##### `KitIntegration.PushListener`	
 Kits should implement this interface when they have Google Cloud Messaging/push features.
 
-[See the javadocs for more information on the `KitIntegration` class and its interfaces](http://docs.mparticle.com/includes/android-kit-javadocs/).
+[See the javadocs for more information on the `KitIntegration` class and its interfaces](http://docs.mparticle.com/includes/android-kit-javadocs/index.html).
 
 ### Submitting your Kit
 
