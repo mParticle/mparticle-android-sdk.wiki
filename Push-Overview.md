@@ -77,7 +77,7 @@ Tokens may change based on a number of scenarios, so the mParticle SDK will cont
    <?xml version="1.0" encoding="utf-8" ?>
    <resources>
            ...
-           <string name="mp_enablePush">true</string>
+           <bool name="mp_enablePush">true</bool>
            <string name="mp_pushSenderId">INSERT SENDER ID HERE</string>
            ...
    </resources>
