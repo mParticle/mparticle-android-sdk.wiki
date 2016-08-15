@@ -131,9 +131,14 @@ Finally, add the the following service to your manifest. `MPService` is used to 
 
 ### Special Appboy Considerations
 
-As stated above, GCM messages are composed of a free-form blob, and do not imply that a notification will be shown, or what will happen if/when a notification is tapped. When using the Appboy Kit, you must implement and add an additional `BroadcastReceiver` to your manifest to trigger the proper behavior when a push is received and tapped. This receiver specifically listens for particular Appboy Intent actions that the Appboy Kit will fire after the mParticle SDK has forwarded a push message to it:
+As stated above, GCM messages are composed of a free-form blob, and do not imply that a notification will be shown, or what will happen if/when a notification is tapped. When using the Appboy Kit, you must add Appboy's additional BroadcastReceiver, and implement and add an additional `BroadcastReceiver` to your manifest to trigger the proper behavior when a push is received and tapped. This receiver specifically listens for particular Appboy Intent actions that the Appboy Kit will fire after the mParticle SDK has forwarded a push message to it:
 
 ```xml
+<receiver android:name="com.appboy.AppboyGcmReceiver">
+    <intent-filter>
+         <category android:name="YOUR-APPLICATION-PACKAGE-NAME" />
+    </intent-filter>
+</receiver>
 <receiver android:name="YOURBROADCASTRECEIVERNAME" android:exported="false" >
   <intent-filter>
     <!-- Replace YOUR-APPLICATION-PACKAGE-NAME with the package name of your app -->
