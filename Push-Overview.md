@@ -4,29 +4,29 @@ The mParticle platform supports multiple push and marketing automation services.
 
 ### Overview
 
-If you're new to push in the context of Android start here and at the linked resources for an overview. 
+If you're new to push in the context of Android, start here and at the linked resources for an overview. 
 
 #### FCM vs GCM
 
-Google Cloud Messaging (GCM) is a Google's push message service which replaced the now defunct C2DM service in 2012. In 2016, Google announced Firebase Cloud Messaging (FCM), which inhereted the functionality of GCM. While GCM will continued to be supported, it will not receive any new features, and Google highly recommends that any new apps are build using FCM. Since Firebase Cloud Messaging is backwards compatible with Google Cloud Messaging's Client implementation, you can choose to migrate your server-side implementation to FCM, while leaving you client code unmodified
+Google Cloud Messaging (GCM) is a Google's push message service which replaced the now defunct C2DM service in 2012. In 2016, Google announced Firebase Cloud Messaging (FCM), which inhereted the functionality of GCM. While GCM will continue to be supported, it will not receive any new features, and Google highly recommends that any new apps are built using FCM. Since Firebase Cloud Messaging is backwards compatible with Google Cloud Messaging's Client implementation, you can choose to migrate your server-side implementation to FCM, while leaving you client code unmodified.
 
 #### Android vs. iOS
 
-The Android platform and FCM/GCM Service have a significantly different design than the iOS platform and the Apple Push Notification Service (APNS). Among all of the differences, there are two key differences to always keep in mind:
+The Android platform and FCM/GCM Service differs significantly from the iOS platform and the Apple Push Notification Service (APNS). Here are two key differences to always keep in mind:
 
 ##### 1. Permissions
 
-On Android, even in the latest version (6.0 Marshmallow), you do not need to ask users for push permissions. You still need to define permissions in your application's manifest file as described later in this document, but these permissions are *implicitly granted* when the user installs your app. This is very different than iOS where the operating system forcibly shows the users a dialog that they can choose to deny. If you'd like, per good practice, you can decide to design your own dialog, preferences pane, or other settings mechanism that allows users to disable push - but there is technically no way that the user can prevent you from acquiring a push token after they've installed your app.
+On Android, even in the latest version (6.0 Marshmallow), you do not need to ask users for push permissions. You still need to define permissions in your application's manifest file, as described later in this document, but these permissions are *implicitly granted* when the user installs your app. This is very different than iOS where the operating system forcibly shows users a dialog where they can choose to deny your app permission to send push notifications. It is possible, and can be considered good practice, to design your own mechanism to allow users to disable push - but there is technically no way that the user can prevent you from acquiring a push token after they've installed your app.
 
 ##### 2. Showing Notifications
 
-Coming from iOS it's common for developers and app owners to equate push messages with the displaying of a notification on the device. On Android, the two concepts are completely decoupled: a GCM message is simply a free-form blob of data that you can send to your app - it's completely up to you to determine what you'd like to do or trigger based on that blob of data. Some examples are:
+It is common for iOS developers and app owners to equate push messages with the displaying of a notification on the device. On Android, the two concepts are completely decoupled: a GCM message is simply a free-form blob of data that you can send to your app - it's completely up to you to determine what you'd like to do or trigger based on that blob of data. Some examples are:
 
 - Waking your application up to tell it to request some data
 - Sending data directly to an app so that it doesn't need to make a seperate API request
-- Or, commonly, sending a human-readable message, so that you can show the user a notification, or otherwise display some UI based on the content of the message
+- Sending a human-readable message, so that you can show the user a notification, or otherwise display some UI based on the content of the message
 
-The Android operating system *does not in any way* facilitate displaying a notification on the device. On iOS, APNS messages must follow a strict format, and the operating system automatically turns APNS messages into notifications on the device.
+The Android operating system *does not, in any way,* facilitate displaying a notification on the device. On iOS, APNS messages must follow a strict format, and the operating system automatically turns APNS messages into notifications on the device.
 
 [GCM Concepts](https://developers.google.com/cloud-messaging/concept-options)
 [FCM Concepts](https://firebase.google.com/docs/cloud-messaging/concept-options)
@@ -59,7 +59,7 @@ See the Firebase Console here: https://console.firebase.google.com
 4. The Android Operating System and Google Play Services requests a registration token on your app's behalf, and returns the token to the mParticle SDK.
 5. The mParticle SDK sends the push token to your configured push provider(s). Your push providers store this push token for later use.
 
-Tokens may change based on a number of scenarios, so the mParticle SDK will continually requests and sync push tokens on subsequent application launches.
+Tokens may change based on a number of scenarios, so the mParticle SDK continually requests and syncs push tokens on each application launch.
 
 ##### Sending a GCM/FCM push
 
@@ -76,15 +76,15 @@ Tokens may change based on a number of scenarios, so the mParticle SDK will cont
 1. Follow [this wizard](https://developers.google.com/mobile/add?platform=android) to create/edit a Google Console app and enable it for GCM, and save your **Server API Key** and **Sender ID** for later use.
 
 #####FCM
-1. Click 'Add Project' in [the Firebase console](https://console.firebase.google.com) to create/edit a Firebase app and enable it for FCM, select your app's settings, and press the button to download `google-services.json` file which will contain your **Server API Key** and **Sender ID**
+1. Click 'Add Project' in [the Firebase console](https://console.firebase.google.com) to create/edit a Firebase app and enable it for FCM, select your app's settings, and press the button to download the `google-services.json` file , containing your **Server API Key** and **Sender ID**
 
 2. Configure your push provider(s), such as Appboy, with the **Server API Key** that you saved from #1.
 3. Enable the push provider(s) in the [mParticle integrations dashboard](https://app.mparticle.com/providers)
 4. Add the Google Play Services GCM SDK to your application (`com.google.android.gms:play-services-gcm`) as [described here](https://developers.google.com/android/guides/setup).
-5. Add the mParticle Core SDK to your application if you haven't already. 
+5. Add the mParticle Core SDK to your application, if you haven't already. 
 6. **If using Appboy, Kahuna or Urban Airship, add the Appboy, Kahuna or Urban Airship Kit**.
-6. Verify that you have updated your `AndroidManifest.xml` as described below.
-7. Using the **Sender ID** acquired above, enable push via the mParticle SDK by either:
+7. Verify that you have updated your `AndroidManifest.xml` as described below.
+8. Using the **Sender ID** acquired above, enable push via the mParticle SDK by either:
 
  - Calling the following API on app start-up, or when you deem appropriate if you would like to give users a choice:
 
